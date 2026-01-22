@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialVibe - Sign Up</title>
+    <link rel="icon" type="image/png" href="images/Container.png">
+    <style>
+        :root { --gradient: linear-gradient(135deg, #AD46FF, #F6339A, #2B7FFF); }
+        
+        body { 
+            margin: 0; 
+            font-family: 'Inter', sans-serif; 
+            background: #eee; 
+            min-height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            overflow-x: hidden;
+        }
+
+        /* الحاوية الرئيسية */
+        .container { 
+            background: #f8f9fd; 
+            width: 950px; 
+            min-height: 600px; 
+            border-radius: 30px; 
+            display: flex; 
+            overflow: hidden; 
+            position: relative; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+
+        /* الفقاعات المتحركة */
+        .blob { 
+            position: absolute; 
+            width: 300px; 
+            height: 300px; 
+            filter: blur(60px); 
+            border-radius: 50%; 
+            z-index: 1; 
+            opacity: 0.5; 
+        }
+        .blob-1 { 
+            background: #AD46FF; 
+            top: -50px; 
+            left: -50px; 
+            animation: move-1 2s infinite alternate ease-in-out;
+        }
+        .blob-2 { 
+            background: #2B7FFF; 
+            bottom: -50px; 
+            right: 50px; 
+            animation: move-2 3s infinite alternate ease-in-out;
+        }
+
+        @keyframes move-1 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(100px, 50px) scale(1.2); }
+        }
+        @keyframes move-2 {
+            0% { transform: translate(0, 0) scale(1.2); }
+            100% { transform: translate(-100px, -50px) scale(1); }
+        }
+
+        /* المحتوى الداخلي */
+        .main-content { 
+            display: flex; 
+            width: 100%; 
+            z-index: 2; 
+            padding: 40px; 
+            align-items: center; 
+            justify-content: space-between; 
+            box-sizing: border-box;
+        }
+
+        .left-side { flex: 1; padding-right: 20px; }
+        
+        .card { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 25px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+            width: 380px; 
+            box-sizing: border-box;
+        }
+
+        input { 
+            width: 100%; 
+            padding: 12px; 
+            margin: 8px 0; 
+            border: 1px solid #eee; 
+            border-radius: 10px; 
+            box-sizing: border-box; 
+            background: #fdfdfd;
+        }
+
+        .btn { 
+            width: 100%; 
+            padding: 14px; 
+            border: none; 
+            border-radius: 10px; 
+            background: var(--gradient); 
+            color: white; 
+            cursor: pointer; 
+            font-weight: bold;
+            margin-top: 10px;
+            transition: transform 0.2s;
+        }
+        .btn:active { transform: scale(0.98); }
+
+        /* --- تعديلات الـ Responsive للموبايل --- */
+        @media (max-width: 850px) {
+            .container {
+                width: 95%;
+                min-height: auto;
+                margin: 20px;
+                border-radius: 20px;
+            }
+            .main-content {
+                flex-direction: column; /* جعل العناصر تحت بعضها */
+                padding: 30px 20px;
+            }
+            .left-side {
+                display: none; /* إخفاء النص الجانبي في الموبايل لتركيز المساحة للمدخلات */
+            }
+            .card {
+                width: 100%; /* الكارت يأخذ العرض كامل */
+                box-shadow: none; /* ليكون التصميم أنظف في الموبايل */
+                padding: 10px;
+            }
+            h2 { font-size: 22px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+ <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+           <div class="main-content">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 8%; background: #ffffff; box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1); position: fixed; top: 0; width: 100%; box-sizing: border-box; z-index: 1000; font-family: 'Segoe UI', sans-serif;">
+    
+    <div style="display: flex; align-items: center; gap: 12px; cursor: pointer;" onclick="location.href='home.html'">
+        <img src="img/Navigation.png" style="width: 30px; height: auto;"/>
+        <h2 style="margin: 0; font-size: 24px; font-weight: 800; background: linear-gradient(135deg, #AD46FF, #F6339A, #2B7FFF); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">SocialVibe</h2>
+    </div>
+
+    <nav style="display: flex; align-items: center; gap: 25px;">
+       
+        <a href="home.html" style="text-decoration: none; color: #444; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px;">
+
+          <img src="img/Icon (14).png">  <span>Home</span>
+        </a>
+       
+        <a href="login.html" style="text-decoration: none; cursor: pointer; color: #444; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px;">
+           
+             <img width="15px" src="img/add-user.png">   <span style="color: #eee; border-radius: 10px; background:linear-gradient(135deg, #AD46FF, #F6339A); padding: 5px;"> Login</span>
+        </a>
+ 
+
+    </nav>
+</div>
+       
+
+
+            <div class="left-side">
+                <div style="display: flex; align-items:center; gap: 8px; margin-bottom: 20px;"> 
+                    <img src="img/Navigation.png" style="width: 30px;">
+                    <div style="font-weight: bold; font-size: 24px; 
+                        background: linear-gradient(90deg, #9810FA, #E60076);
+                        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+                        background-clip: text; color: transparent;">SocialVibe</div>
+                </div>
+                <h1 style="font-size: 44px; margin: 0; line-height: 1.2;">Join our community</h1>
+                <p style="color: #555; font-size: 18px;">Start your journey in sharing special moments.</p>
+            </div>
+
+            <div class="card">
+                <h2 style="margin-top: 0;">Create new account</h2>
+                <form id="signupForm">
+                   <div style="position: relative; margin-bottom: 15px;">
+        <input type="text" id="name" placeholder="Full Name" required 
+            style="width: 100%; padding: 12px; padding-right: 45px; border: 1px solid #ddd; border-radius: 12px; box-sizing: border-box;">
+        <img src="img/Icon (18).png" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); width: 18px; opacity: 0.5;">
+    </div>
+
+    <div style="position: relative; margin-bottom: 15px;">
+        <input type="text" id="username" placeholder="Username" required 
+            style="width: 100%; padding: 12px; padding-right: 45px; border: 1px solid #ddd; border-radius: 12px; box-sizing: border-box;">
+        <img src="img/Text.png" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); width: 18px; opacity: 0.5;">
+    </div>
+
+    <div style="position: relative; margin-bottom: 15px;">
+        <input type="email" id="email" placeholder="Email" required 
+            style="width: 100%; padding: 12px; padding-right: 45px; border: 1px solid #ddd; border-radius: 12px; box-sizing: border-box;">
+        <img src="img/Icon (19).png" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); width: 18px; opacity: 0.5;">
+    </div>
+
+    <div style="position: relative; margin-bottom: 15px;">
+        <input type="password" id="pass" placeholder="Password" required 
+            style="width: 100%; padding: 12px; padding-right: 45px; border: 1px solid #ddd; border-radius: 12px; box-sizing: border-box;">
+        <img src="img/Icon (17).png" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); width: 18px; opacity: 0.5;">
+    </div>
+
+    <div style="margin: 20px 0; padding: 15px; border: 1px dashed #AD46FF; border-radius: 12px; background: #fdfbff;">
+        <label style="font-size: 13px; color: #555; display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-weight: bold;">
+            <img src="img/Icon (20).png"></img> Profile Image
+        </label>
+        <input type="file" id="image" accept="image/*" style="font-size: 12px; color: #777; width: 100%;">
+        
+    </div>
+                    <button type="submit" class="btn">Create Account</button>
+                </form>
+                <p style="text-align: center; font-size: 14px; margin-top: 20px;">
+                    Already have an account? <a href="login.html" style="color: #9810FA; text-decoration: none; font-weight: bold;">Login</a>
+                </p>
+            </div>
+        </div>
+   
+
+    <script>
+        document.getElementById('signupForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const formData = new FormData();
+            formData.append("name", document.getElementById('name').value);
+            formData.append("username", document.getElementById('username').value);
+            formData.append("password", document.getElementById('pass').value);
+            formData.append("email", document.getElementById('email').value);
+            formData.append("image", document.getElementById('image').files[0]);
+
+            const response = await fetch('https://tarmeezacademy.com/api/v1/register', {
+                method: 'POST',
+                headers: {'Accept': 'application/json'},
+                body: formData
+            });
+            const data = await response.json();
+            if(response.ok) {
+                localStorage.setItem("token", data.token);
+                localStorage.setItem("user", JSON.stringify(data.user));
+                window.location.href = "home.html";
+            } else { alert(data.message); }
+        };
+    </script>
+</body>
+</html>

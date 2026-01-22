@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialVibe - Home</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="images/Container.png">
+    <style>
+        :root { --gradient: linear-gradient(135deg, #AD46FF, #F6339A, #2B7FFF); }
+        
+        /* تحريك الخلفية بشكل انسيابي */
+        body { 
+            background: linear-gradient(135deg, #f0f2f5 0%, #f9f0ff 50%, #f0f2f5 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Segoe UI', sans-serif; 
+            margin: 0; 
+            padding-top: 80px; 
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .navbar { background: white; height: 65px; width: 100%; position: fixed; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 10%; box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 1000; box-sizing: border-box; }
+        .nav-icons { display: flex; align-items: center; gap: 20px; }
+        .nav-avatar { width: 35px; height: 35px; border-radius: 50%; object-fit: cover; }
+
+        .container { max-width: 600px; margin: auto; padding: 10px; }
+        
+        /* Create Post Card */
+        .create-post-card { background: white; border-radius: 20px; padding: 20px; margin-bottom: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .create-post-card textarea { width: 100%; border: none; outline: none; font-size: 16px; resize: none; min-height: 60px; font-family: inherit; }
+        .file-label { cursor: pointer; color: #d63189; font-weight: bold; display: flex; align-items: center; gap: 8px; font-size: 14px; }
+
+        /* Post Card مع أنيميشن الظهور */
+        .post-card { 
+            background: white; 
+            border-radius: 20px; 
+            padding: 20px; 
+            margin-bottom: 25px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); 
+            position: relative;
+            animation: fadeInUp 0.5s ease-out forwards;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .post-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .post-header { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; position: relative; }
+        .avatar { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; border: 2px solid #F6339A; }
+        
+        .options-btn { position: absolute; right: 0; top: 5px; cursor: pointer; color: #999; padding: 5px; font-size: 18px; }
+        .dropdown-content { display: none; position: absolute; right: 0; top: 35px; background: white; box-shadow: 0 8px 20px rgba(0,0,0,0.15); border-radius: 12px; z-index: 100; min-width: 140px; border: 1px solid #eee; }
+        .dropdown-content button { width: 100%; padding: 12px; border: none; background: none; text-align: left; cursor: pointer; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 10px; }
+        .dropdown-content button:hover { background: #f8f8f8; }
+
+        .post-img { width: 100%; border-radius: 15px; margin-top: 10px; max-height: 500px; object-fit: cover; }
+        
+        /* Actions */
+        .post-actions { display: flex; border-top: 1px solid #eee; margin-top: 15px; padding-top: 12px; justify-content: space-around; }
+        .action-item { display: flex; align-items: center; gap: 8px; color: #666; cursor: pointer; font-size: 14px; transition: 0.2s; }
+        .action-item:hover { color: #F6339A; }
+        .action-item i { transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .action-item:active i { transform: scale(1.4); }
+
+        /* Modal */
+        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); align-items: center; justify-content: center; }
+        .modal-content { background: white; padding: 25px; border-radius: 20px; width: 90%; max-width: 450px; }
+        .modal-content textarea { width: 100%; height: 120px; padding: 12px; border: 1px solid #ddd; border-radius: 12px; resize: none; margin-bottom: 15px; box-sizing: border-box; font-family: inherit; }
+        
+        .btn-gradient { background: var(--gradient); color: white; border: none; padding: 10px 25px; border-radius: 12px; cursor: pointer; font-weight: bold; transition: opacity 0.2s; }
+        .btn-gradient:hover { opacity: 0.9; }
+
+        #loader { text-align: center; display: none; padding: 20px; }
+        #loader i { animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            .navbar { padding: 0 5%; }
+            .container { width: 100%; padding: 10px; box-sizing: border-box; }
+            .post-card, .create-post-card, .modal-content { width: 100% !important; border-radius: 15px; padding: 15px; box-sizing: border-box; }
+            input, textarea, .btn-gradient { width: 100% !important; box-sizing: border-box; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div style="display: flex; align-items: center;gap: 5px; cursor:pointer;" onclick="location.reload()">
+        <span><img src="img/Navigation.png" style="width:25px"></span> 
+        <div style="font-weight: bold; font-size: 22px; 
+            background: linear-gradient(90deg, #9810FA, #E60076);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; color: transparent;"> SocialVibe</div>
+    </div><span></span>
+    <div class="nav-icons" id="nav-icons-box">
+       
+    </div>
+</nav>
+
+<div class="container">
+    <div id="create-post-box" style="display:none;" class="create-post-card">
+        <textarea id="post-body-input" placeholder="What's happening?"></textarea>
+        <div style="display:flex; justify-content:space-between; align-items:center; border-top: 1px solid #f0f0f0; padding-top:12px;">
+            <label class="file-label">
+                <i class="fas fa-image" style="font-size: 18px;"></i> Add image
+                <input type="file" id="post-image-input" hidden>
+            </label>
+            <button class="btn-gradient" onclick="createNewPost()">Post</button>
+        </div>
+    </div>
+
+    <div id="posts-container"></div>
+    <div id="loader"><i class="fas fa-spinner fa-spin" style="font-size: 26px; color: #F6339A;"></i></div>
+</div>
+
+<div id="editPostModal" class="modal">
+    <div class="modal-content">
+        <h3>Edit Post</h3>
+        <input type="hidden" id="edit-post-id">
+        <textarea id="edit-post-body"></textarea>
+        <button class="btn-gradient" style="width:100%" onclick="submitPostUpdate()">Save Changes</button>
+        <p onclick="closeModal()" style="text-align:center; cursor:pointer; color:#777; margin-top:15px; font-size: 14px;">Cancel</p>
+    </div>
+</div>
+
+<script>
+    const baseUrl = "https://tarmeezacademy.com/api/v1";
+    let user = JSON.parse(localStorage.getItem("user"));
+    const token = localStorage.getItem("token");
+    let currentPage = 1, lastPage = 1, isLoading = false;
+
+function setupUI() {
+    const navBox = document.getElementById("nav-icons-box");
+    if (token) {
+        document.getElementById("create-post-box").style.display = "block";
+        navBox.innerHTML = `
+            <a href="home.html" class="nav-icon" style="text-decoration:none; color:#555; display:flex; align-items:center; gap:5px;">
+                <i class="fas fa-home"></i>
+                <span style="font-size: 14px; font-weight: 500;">Home</span>
+            </a>
+
+            <a href="profile.html" style="text-decoration:none; color:#555; display:flex; align-items:center; gap:5px;">
+                <img src="${user.profile_image}" class="nav-avatar">
+                <span style="font-size: 14px; font-weight: 500;">Profile</span>
+            </a>
+
+            <div class="nav-icon" style="cursor:pointer; color:#555; display:flex; align-items:center; gap:5px;" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                <span style="font-size: 14px; font-weight: 500;">Logout</span>
+            </div>
+        `;
+    } else {
+        navBox.innerHTML = `<a href="login.html" class="btn-gradient" style="text-decoration:none">Login</a>`;
+    }
+}
+    async function fetchPosts(page = 1) {
+        if (isLoading) return;
+        isLoading = true;
+        document.getElementById("loader").style.display = "block";
+
+        try {
+            const res = await axios.get(`${baseUrl}/posts?limit=5&page=${page}`);
+            lastPage = res.data.meta.last_page;
+            const posts = res.data.data;
+            
+            let html = "";
+            for(let post of posts) {
+                const isMyPost = user && post.author.id == user.id;
+                let safeBody = post.body.replace(/'/g, "\\'");
+                
+                html += `
+                    <div class="post-card" id="post-card-${post.id}">
+                        <div class="post-header">
+                            <img src="${post.author.profile_image}" class="avatar">
+                            <div><b>${post.author.username}</b><br><small style="color:#888">${post.created_at}</small></div>
+                            
+                            ${isMyPost ? `
+                            <div class="options-btn" onclick="toggleDropdown(${post.id})">
+                                <i class="fas fa-ellipsis-v"></i>
+                                <div id="dropdown-${post.id}" class="dropdown-content">
+                                    <button onclick="openEditModal(${post.id}, '${safeBody}')"><i class="fas fa-edit"></i> Edit Post</button>
+                                    <button style="color:#ff4d4d" onclick="deletePost(${post.id})"><i class="fas fa-trash"></i> Delete Post</button>
+                                </div>
+                            </div>` : ""}
+                        </div>
+                        <div id="post-text-${post.id}" style="font-size:16px; line-height:1.4;">${post.body}</div>
+                        ${post.image && typeof post.image === 'string' ? `<img src="${post.image}" class="post-img">` : ""}
+                        
+                        <div class="post-actions">
+                            <div class="action-item"><i class="far fa-heart"></i> Like</div>
+                            <div class="action-item" onclick="viewPostDetails(${post.id})">
+                                <i class="far fa-comment"></i> ${post.comments_count}
+                            </div>
+        
+<div class="action-item" onclick="sharePost('${post.author.username}', '${safeBody}', '${post.image}')">
+    <i class="fas fa-share"></i> Share
+</div>
+                        </div>
+                    </div>`;
+            }
+            document.getElementById("posts-container").innerHTML += html;
+            currentPage = page;
+        } finally {
+            isLoading = false;
+            document.getElementById("loader").style.display = "none";
+        }
+    }
+
+    function viewPostDetails(id) {
+        window.location = `postDetails.html?postId=${id}`;
+    }
+// async function sharePost(author, text) {
+//     // التأكد أولاً إذا كان المستخدم مسجل دخول
+//     if (!token) {
+//         alert("Please login first to share posts!");
+//         return;
+//     }
+
+//     if (confirm(`Do you want to repost this from @${author}?`)) {
+//         const formData = new FormData();
+//         // صياغة النص الجديد للمنشور (محتوى المنشور الأصلي مع الإشارة لصاحبه)
+//         const repostContent = `Shared from @${author}: \n"${text}"`;
+        
+//         formData.append("body", repostContent);
+
+//         try {
+//             // إظهار اللودر يدوياً للتجربة
+//             document.getElementById("loader").style.display = "block";
+            
+//             await axios.post(`${baseUrl}/posts`, formData, {
+//                 headers: { 
+//                     "Authorization": `Bearer ${token}`, 
+//                     "Content-Type": "multipart/form-data" 
+//                 }
+//             });
+
+//             alert("Post shared successfully on your profile!");
+//             location.reload(); // إعادة تحميل الصفحة لرؤية المنشور الجديد في الأعلى
+//         } catch (e) {
+//             alert(e.response.data.message || "Failed to share post");
+//         } finally {
+//             document.getElementById("loader").style.display = "none";
+//         }
+//     }
+// }
+async function sharePost(author, text, imageUrl) {
+    if (!token) {
+        alert("Please login first to share posts!");
+        return;
+    }
+
+    if (confirm(`Do you want to repost this from @${author} with its image?`)) {
+        document.getElementById("loader").style.display = "block";
+        const formData = new FormData();
+        const repostContent = `${text}`;
+        formData.append("body", repostContent);
+
+        try {
+            // إذا كان المنشور يحتوي على صورة، نقوم بتحميلها وتحويلها لملف
+            if (imageUrl && imageUrl !== "null" && imageUrl !== "") {
+                const response = await fetch(imageUrl);
+                const blob = await response.blob();
+                const file = new File([blob], "repost_image.jpg", { type: "image/jpeg" });
+                formData.append("image", file);
+            }
+
+            await axios.post(`${baseUrl}/posts`, formData, {
+                headers: { 
+                    "Authorization": `Bearer ${token}`, 
+                    "Content-Type": "multipart/form-data" 
+                }
+            });
+
+            alert("Post shared with image successfully!");
+            location.reload();
+        } catch (e) {
+            console.error(e);
+            alert("Failed to share post with image.");
+        } finally {
+            document.getElementById("loader").style.display = "none";
+        }
+    }
+}
+
+    async function createNewPost() {
+        const body = document.getElementById("post-body-input").value;
+        const image = document.getElementById("post-image-input").files[0];
+        const formData = new FormData();
+        formData.append("body", body);
+        if(image) formData.append("image", image);
+
+        try {
+            await axios.post(`${baseUrl}/posts`, formData, {
+                headers: { "Authorization": `Bearer ${token}`, "Content-Type": "multipart/form-data" }
+            });
+            location.reload();
+        } catch (e) { alert(e.response.data.message); }
+    }
+
+    function toggleDropdown(id) {
+        const d = document.getElementById(`dropdown-${id}`);
+        document.querySelectorAll('.dropdown-content').forEach(el => {
+            if(el.id !== `dropdown-${id}`) el.style.display = 'none';
+        });
+        d.style.display = (d.style.display === "block") ? "none" : "block";
+    }
+
+    window.onclick = function(event) {
+        if (!event.target.matches('.fa-ellipsis-v') && !event.target.closest('.options-btn')) {
+            document.querySelectorAll('.dropdown-content').forEach(d => d.style.display = 'none');
+        }
+    }
+
+    function openEditModal(id, body) {
+        document.getElementById("edit-post-id").value = id;
+        document.getElementById("edit-post-body").value = body;
+        document.getElementById("editPostModal").style.display = "flex";
+    }
+
+    async function submitPostUpdate() {
+        const id = document.getElementById("edit-post-id").value;
+        const body = document.getElementById("edit-post-body").value;
+        const formData = new FormData();
+        formData.append("body", body);
+        formData.append("_method", "put");
+
+        try {
+            await axios.post(`${baseUrl}/posts/${id}`, formData, {
+                headers: { "Authorization": `Bearer ${token}`, "Content-Type": "multipart/form-data" }
+            });
+            document.getElementById(`post-text-${id}`).innerText = body;
+            closeModal();
+        } catch (e) { alert(e.response.data.message); }
+    }
+
+    async function deletePost(id) {
+        if(confirm("Permanently delete this post?")) {
+            await axios.delete(`${baseUrl}/posts/${id}`, { headers: { "Authorization": `Bearer ${token}` } });
+            document.getElementById(`post-card-${id}`).remove();
+        }
+    }
+
+    window.onscroll = () => {
+        if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 100 && currentPage < lastPage) {
+            fetchPosts(currentPage + 1);
+        }
+    };
+
+    function closeModal() { document.getElementById("editPostModal").style.display = "none"; }
+    function logout() { localStorage.clear(); location.reload(); }
+
+    setupUI();
+    fetchPosts(1);
+</script>
+</body>
+</html>

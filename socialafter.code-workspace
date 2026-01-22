@@ -1,0 +1,10 @@
+{
+	"folders": [
+		{
+			"path": "../socialafter"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "socialafter"
+	}
+}
