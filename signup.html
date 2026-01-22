@@ -139,14 +139,14 @@
            <div class="main-content">
         <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 8%; background: #ffffff; box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1); position: fixed; top: 0; width: 100%; box-sizing: border-box; z-index: 1000; font-family: 'Segoe UI', sans-serif;">
     
-    <div style="display: flex; align-items: center; gap: 12px; cursor: pointer;" onclick="location.href='home.html'">
+    <div style="display: flex; align-items: center; gap: 12px; cursor: pointer;" onclick="location.href='index.html'">
         <img src="img/Navigation.png" style="width: 30px; height: auto;"/>
         <h2 style="margin: 0; font-size: 24px; font-weight: 800; background: linear-gradient(135deg, #AD46FF, #F6339A, #2B7FFF); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">SocialVibe</h2>
     </div>
 
     <nav style="display: flex; align-items: center; gap: 25px;">
        
-        <a href="home.html" style="text-decoration: none; color: #444; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px;">
+        <a href="index.html" style="text-decoration: none; color: #444; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px;">
 
           <img src="img/Icon (14).png">  <span>Home</span>
         </a>
@@ -236,7 +236,7 @@
             if(response.ok) {
                 localStorage.setItem("token", data.token);
                 localStorage.setItem("user", JSON.stringify(data.user));
-                window.location.href = "home.html";
+                window.location.href = "index.html";
             } else { alert(data.message); }
         };
     </script>
