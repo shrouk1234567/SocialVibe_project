@@ -10,7 +10,6 @@
     <style>
         :root { --gradient: linear-gradient(135deg, #AD46FF, #F6339A, #2B7FFF); }
         
-        /* تحريك الخلفية بشكل انسيابي */
         body { 
             background: linear-gradient(135deg, #f0f2f5 0%, #f9f0ff 50%, #f0f2f5 100%);
             background-size: 400% 400%;
@@ -37,7 +36,7 @@
         .create-post-card textarea { width: 100%; border: none; outline: none; font-size: 16px; resize: none; min-height: 60px; font-family: inherit; }
         .file-label { cursor: pointer; color: #d63189; font-weight: bold; display: flex; align-items: center; gap: 8px; font-size: 14px; }
 
-        /* Post Card مع أنيميشن الظهور */
+        /* Post Card */
         .post-card { 
             background: white; 
             border-radius: 20px; 
@@ -69,7 +68,6 @@
 
         .post-img { width: 100%; border-radius: 15px; margin-top: 10px; max-height: 500px; object-fit: cover; }
         
-        /* Actions */
         .post-actions { display: flex; border-top: 1px solid #eee; margin-top: 15px; padding-top: 12px; justify-content: space-around; }
         .action-item { display: flex; align-items: center; gap: 8px; color: #666; cursor: pointer; font-size: 14px; transition: 0.2s; }
         .action-item:hover { color: #F6339A; }
@@ -187,7 +185,7 @@ function setupUI() {
                     <div class="post-card" id="post-card-${post.id}">
                         <div class="post-header">
                             <img src="${post.author.profile_image}" class="avatar">
-                            <div><b>${post.author.username}</b><br><small style="color:#888">${post.created_at}</small></div>
+                            <div><b>${post.author.name}<br><small style="color:#888">${post.author.username}</small></b><br><small style="color:#888">${post.created_at}</small></div>
                             
                             ${isMyPost ? `
                             <div class="options-btn" onclick="toggleDropdown(${post.id})">
@@ -224,40 +222,7 @@ function setupUI() {
     function viewPostDetails(id) {
         window.location = `postDetails.html?postId=${id}`;
     }
-// async function sharePost(author, text) {
-//     // التأكد أولاً إذا كان المستخدم مسجل دخول
-//     if (!token) {
-//         alert("Please login first to share posts!");
-//         return;
-//     }
 
-//     if (confirm(`Do you want to repost this from @${author}?`)) {
-//         const formData = new FormData();
-//         // صياغة النص الجديد للمنشور (محتوى المنشور الأصلي مع الإشارة لصاحبه)
-//         const repostContent = `Shared from @${author}: \n"${text}"`;
-        
-//         formData.append("body", repostContent);
-
-//         try {
-//             // إظهار اللودر يدوياً للتجربة
-//             document.getElementById("loader").style.display = "block";
-            
-//             await axios.post(`${baseUrl}/posts`, formData, {
-//                 headers: { 
-//                     "Authorization": `Bearer ${token}`, 
-//                     "Content-Type": "multipart/form-data" 
-//                 }
-//             });
-
-//             alert("Post shared successfully on your profile!");
-//             location.reload(); // إعادة تحميل الصفحة لرؤية المنشور الجديد في الأعلى
-//         } catch (e) {
-//             alert(e.response.data.message || "Failed to share post");
-//         } finally {
-//             document.getElementById("loader").style.display = "none";
-//         }
-//     }
-// }
 async function sharePost(author, text, imageUrl) {
     if (!token) {
         alert("Please login first to share posts!");
@@ -271,7 +236,7 @@ async function sharePost(author, text, imageUrl) {
         formData.append("body", repostContent);
 
         try {
-            // إذا كان المنشور يحتوي على صورة، نقوم بتحميلها وتحويلها لملف
+         
             if (imageUrl && imageUrl !== "null" && imageUrl !== "") {
                 const response = await fetch(imageUrl);
                 const blob = await response.blob();

@@ -72,19 +72,19 @@
     const token = localStorage.getItem("token");
     const user = JSON.parse(localStorage.getItem("user"));
 
-    // إعداد واجهة المستخدم
+    
     if(user) {
         document.getElementById("nav-user").innerHTML = `<img src="${user.profile_image}" class="nav-avatar">`;
         document.getElementById("add-comment-box").style.display = "flex";
     }
 
-    // جلب المنشور وتفاصيله
+  
     async function getPost() {
         try {
             const res = await axios.get(`${baseUrl}/posts/${postId}`);
             const post = res.data.data;
             
-            // عرض المنشور
+            
             document.getElementById("post-content").innerHTML = `
                 <div class="post-card">
                     <div class="post-header">
@@ -96,7 +96,7 @@
                 </div>
             `;
 
-            // عرض التعليقات
+            
             let commentsHtml = "";
             for(let comment of post.comments) {
                 commentsHtml += `
@@ -113,7 +113,7 @@
         } catch (e) { alert("Error fetching post details"); }
     }
 
-    // إرسال تعليق جديد
+    
     async function submitComment() {
         const commentBody = document.getElementById("comment-input").value;
         if(!commentBody) return;
@@ -124,7 +124,7 @@
                 { headers: { "Authorization": `Bearer ${token}` } }
             );
             document.getElementById("comment-input").value = "";
-            getPost(); // تحديث القائمة بعد الإضافة
+            getPost(); 
         } catch (e) { alert(e.response.data.message); }
     }
 

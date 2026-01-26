@@ -19,7 +19,7 @@
             overflow-x: hidden;
         }
 
-        /* الحاوية الرئيسية */
+        
         .container { 
             background: #f8f9fd; 
             width: 950px; 
@@ -31,7 +31,7 @@
             box-shadow: 0 20px 50px rgba(0,0,0,0.2);
         }
 
-        /* الفقاعات المتحركة */
+     
         .blob { 
             position: absolute; 
             width: 300px; 
@@ -63,7 +63,7 @@
             100% { transform: translate(-100px, -50px) scale(1); }
         }
 
-        /* المحتوى الداخلي */
+        
         .main-content { 
             display: flex; 
             width: 100%; 
@@ -109,7 +109,7 @@
         }
         .btn:active { transform: scale(0.98); }
 
-        /* --- تعديلات الـ Responsive للموبايل --- */
+        /*Responsive*/
         @media (max-width: 850px) {
             .container {
                 width: 95%;
@@ -118,15 +118,15 @@
                 border-radius: 20px;
             }
             .main-content {
-                flex-direction: column; /* جعل العناصر تحت بعضها */
+                flex-direction: column; 
                 padding: 30px 20px;
             }
             .left-side {
-                display: none; /* إخفاء النص الجانبي في الموبايل لتركيز المساحة للمدخلات */
+                display: none; 
             }
             .card {
-                width: 100%; /* الكارت يأخذ العرض كامل */
-                box-shadow: none; /* ليكون التصميم أنظف في الموبايل */
+                width: 100%; 
+                box-shadow: none; 
                 padding: 10px;
             }
             h2 { font-size: 22px; text-align: center; }
@@ -141,7 +141,7 @@
     
     <div style="display: flex; align-items: center; gap: 12px; cursor: pointer;" onclick="location.href='index.html'">
         <img src="img/Navigation.png" style="width: 30px; height: auto;"/>
-        <h2 style="margin: 0; font-size: 24px; font-weight: 800; background: linear-gradient(135deg, #AD46FF, #F6339A, #2B7FFF); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">SocialVibe</h2>
+        <h2 style="margin: 0; font-size: 24px; font-weight: 800; background: linear-gradient(135deg, #AD46FF, #F6339A, #2B7FFF);-webkit-background-clip: text; -webkit-text-fill-color: transparent;">SocialVibe</h2>
     </div>
 
     <nav style="display: flex; align-items: center; gap: 25px;">
